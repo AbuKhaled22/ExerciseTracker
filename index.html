@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="doc-title">Exercise Tracker</title>
+    <link rel="icon" href="assets/exercise-tracker-logo.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero card">
+        <div>
+          <div class="brand-row">
+            <img src="assets/exercise-tracker-logo.svg" alt="Exercise Tracker Logo" class="brand-logo" />
+            <span class="brand-name">Exercise Tracker</span>
+          </div>
+          <p class="eyebrow" id="eyebrow-text">Exercise Learning Lab</p>
+          <h1 id="hero-title">Exercise Tracker API Explorer</h1>
+          <p class="subtitle" id="hero-subtitle">
+            Practice creating users, adding workouts, and reading logs with realistic URLs and instant JSON feedback.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="language-toggle" class="theme-toggle" aria-label="Switch language">
+            <span id="language-label">العربية</span>
+          </button>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme">
+            <span id="theme-label">Light mode</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="guide card" aria-label="URL usage guide">
+        <h2 id="guide-title">How to track and use URL endpoints</h2>
+        <ol>
+          <li id="guide-step-1">Create a user first with <code>POST /api/users</code>.</li>
+          <li id="guide-step-2">Use the returned <code>_id</code> in <code>POST /api/users/:_id/exercises</code>.</li>
+          <li id="guide-step-3">View progress with <code>GET /api/users/:_id/logs</code> and optional <code>from</code>, <code>to</code>, <code>limit</code>.</li>
+        </ol>
+        <p class="guide-note" id="guide-note"><strong>[ ]</strong> means optional query values.</p>
+      </section>
+
+      <section class="card flow-panel" aria-live="polite">
+        <h2 id="flow-title">Practice flow</h2>
+        <p id="flow-subtitle">Your data is saved in browser local storage for learning (until you clear browser data).</p>
+        <button type="button" id="reset-data-btn" class="reset-btn">Reset demo data</button>
+        <div class="flow-steps">
+          <div id="flow-step-create" class="flow-step">
+            <span id="flow-step-create-label">1) Create user</span>
+            <strong id="flow-step-create-status">Pending</strong>
+          </div>
+          <div id="flow-step-exercise" class="flow-step">
+            <span id="flow-step-exercise-label">2) Add exercise</span>
+            <strong id="flow-step-exercise-status">Pending</strong>
+          </div>
+          <div id="flow-step-logs" class="flow-step">
+            <span id="flow-step-logs-label">3) Read logs</span>
+            <strong id="flow-step-logs-status">Pending</strong>
+          </div>
+        </div>
+        <p id="flow-tip" class="flow-tip"></p>
+      </section>
+
+      <section class="form-grid">
+        <form id="create-user-form" class="card form-card">
+          <h2 id="create-form-title">Create User</h2>
+          <p><code>POST /api/users</code></p>
+          <input id="uname" type="text" name="username" placeholder="username" required />
+          <input id="create-submit" type="submit" value="Create user" />
+          <p id="created-user-hint" class="form-hint" aria-live="polite"></p>
+        </form>
+
+        <form id="exercise-form" class="card form-card">
+          <h2 id="exercise-form-title">Add Exercise</h2>
+          <p><code>POST /api/users/:_id/exercises</code></p>
+          <input id="uid" type="text" name=":_id" placeholder="user id (:_id)" required />
+          <input id="desc" type="text" name="description" placeholder="description" required />
+          <input id="dur" type="number" min="1" name="duration" placeholder="duration (mins.)" required />
+          <input id="date" type="date" name="date" placeholder="date (yyyy-mm-dd)" />
+          <input id="exercise-submit" type="submit" value="Add exercise" />
+        </form>
+
+        <form id="logs-form" class="card form-card">
+          <h2 id="logs-form-title">Read Logs</h2>
+          <p><code>GET /api/users/:_id/logs?[from][&amp;to][&amp;limit]</code></p>
+          <input id="log-uid" type="text" name="_id" placeholder="user id (:_id)" required />
+          <input id="from" type="date" name="from" placeholder="from (yyyy-mm-dd)" />
+          <input id="to" type="date" name="to" placeholder="to (yyyy-mm-dd)" />
+          <input id="limit" type="number" min="1" name="limit" placeholder="limit" />
+          <input id="logs-submit" type="submit" value="Fetch logs" />
+        </form>
+      </section>
+
+      <section class="card output-wrap">
+        <h2 id="response-title">Response</h2>
+        <pre id="response-output" aria-live="polite">Run any form to see JSON response here.</pre>
+      </section>
+
+      <section class="card output-wrap">
+        <h2 id="sim-title">API Simulator (Frontend Only)</h2>
+        <div class="sim-list">
+          <div class="sim-item">
+            <code id="sim-create-url"></code>
+            <button type="button" id="copy-create-url" class="copy-btn">Copy URL</button>
+            <button type="button" id="copy-create-curl" class="copy-btn">Copy cURL</button>
+          </div>
+          <div class="sim-item">
+            <code id="sim-exercise-url"></code>
+            <button type="button" id="copy-exercise-url" class="copy-btn">Copy URL</button>
+            <button type="button" id="copy-exercise-curl" class="copy-btn">Copy cURL</button>
+          </div>
+          <div class="sim-item">
+            <code id="sim-logs-url"></code>
+            <button type="button" id="copy-logs-url" class="copy-btn">Copy URL</button>
+            <button type="button" id="copy-logs-curl" class="copy-btn">Copy cURL</button>
+          </div>
+        </div>
+        <pre id="api-simulator-output" aria-live="polite"></pre>
+
+        <div class="sim-help">
+          <p id="sim-help-title"><strong>How to use this simulator</strong></p>
+          <ul>
+            <li id="sim-help-direct">Opening <code>/api/...</code> in browser directly returns 404 here, because this project is static frontend (no backend routes).</li>
+            <li id="sim-help-copy-url">Copy URL helps learners inspect and understand endpoint structure (path params + query params).</li>
+            <li id="sim-help-copy-curl">Copy cURL helps learners test the same request in terminal/Postman later when a real backend exists.</li>
+          </ul>
+        </div>
+
+        <div class="endpoint-breakdown" aria-live="polite">
+          <h3 id="breakdown-title">Current endpoint breakdown</h3>
+          <div class="breakdown-grid">
+            <div class="breakdown-head" id="breakdown-col-endpoint">Endpoint</div>
+            <div class="breakdown-head" id="breakdown-col-path">Path params</div>
+            <div class="breakdown-head" id="breakdown-col-query">Query params</div>
+
+            <code>POST /api/users</code>
+            <div id="breakdown-create-path" class="breakdown-cell"></div>
+            <div id="breakdown-create-query" class="breakdown-cell"></div>
+
+            <code>POST /api/users/:_id/exercises</code>
+            <div id="breakdown-exercise-path" class="breakdown-cell"></div>
+            <div id="breakdown-exercise-query" class="breakdown-cell"></div>
+
+            <code>GET /api/users/:_id/logs</code>
+            <div id="breakdown-logs-path" class="breakdown-cell"></div>
+            <div id="breakdown-logs-query" class="breakdown-cell"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
