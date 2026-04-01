@@ -1,6 +1,6 @@
-# ExerciseTracker Demo (Frontend Only)
+# ExerciseTracker (Educational Project)
 
-A modern, education-focused frontend demo for learning Exercise Tracker API flow and URL patterns.
+An education-focused project for learning Exercise Tracker API flow and URL patterns.
 
 ## Features
 
@@ -25,7 +25,7 @@ This project helps learners understand:
 
 ## Notes
 
-- This is frontend-only (no backend, no database).
+- This project is for educational purposes (no backend, no database).
 - Data is mocked in browser memory and resets on refresh.
 - Seed users:
   - `u1001` (`john`)
